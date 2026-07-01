@@ -8,8 +8,8 @@
       "capacity": 2,
       "isConditioner": true,
       "isBalcony": false,
-      "isBook": false,
-      "userIdWhoBook": null
+      "isBook": true,
+      "userIdWhoBook": 1
     },
     {
       "id": 2,
@@ -52,8 +52,8 @@
       "capacity": 4,
       "isConditioner": true,
       "isBalcony": false,
-      "isBook": false,
-      "userIdWhoBook": 2
+      "isBook": true,
+      "userIdWhoBook": 1
     },
     {
       "id": 6,
@@ -165,7 +165,10 @@
       "name": "Katya",
       "phone": "0954422789",
       "password": "qwerty",
-      "bookApartByUser": [],
+      "bookApartByUser": [
+        1,
+        5
+      ],
       "isAdmin": false
     },
     {
