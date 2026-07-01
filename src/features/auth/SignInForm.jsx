@@ -31,7 +31,15 @@ const SignInForm = () => {
           });
         }}
       >
-        {({ values, errors, touched, handleChange, handleBlur, isValid, dirty }) => (
+        {({
+          values,
+          errors,
+          touched,
+          handleChange,
+          handleBlur,
+          isValid,
+          dirty,
+        }) => (
           <Form>
             <div className="signin-form-container">
               <TextField
@@ -55,19 +63,27 @@ const SignInForm = () => {
                 error={touched.password && Boolean(errors.password)}
                 helperText={touched.password && errors.password}
               />
-              <Button variant="contained" type="submit" disabled={!isValid && !dirty}>
+              <Button
+                variant="contained"
+                type="submit"
+                disabled={!isValid && !dirty}
+              >
                 Войти
               </Button>
               {signIn.isSuccess && !signIn.data && (
                 <Alert severity="error">Неправильный логин или пароль!</Alert>
               )}
-              {signIn.isError && <Alert severity="error">Не удалось выполнить вход. Попробуйте ещё раз.</Alert>}
+              {signIn.isError && (
+                <Alert severity="error">
+                  Не удалось выполнить вход. Попробуйте ещё раз.
+                </Alert>
+              )}
             </div>
           </Form>
         )}
       </Formik>
       <div className="auth-helper-text">
-        <p>Тестовые данные: заполните таблицу users в Supabase своими значениями</p>
+        <p>Тестовые данные: Dima / qwerty1</p>
       </div>
     </div>
   );
