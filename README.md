@@ -1,72 +1,72 @@
 # 🏔️ Hotel Girske Povitria
 
-Пет-проект бронирования номеров загородного отеля в Яремче. Гость может посмотреть каталог апартаментов, открыть карточку номера и забронировать его; администратор — следить за загрузкой отеля и снимать бронь.
+A pet project for booking rooms at a countryside hotel in Yaremche. Guests can browse the apartment catalog, open a room's detail page, and book it; the admin can track hotel occupancy and release bookings.
 
-## Функционал
+## Features
 
-**Гость (неавторизованный пользователь)**
+**Guest (unauthenticated user)**
 
-- Главная страница: карусель фото отеля, галерея, адрес
-- Каталог номеров: карточки с фото, вместимостью, наличием кондиционера/балкона, ценой и статусом
-- Страница отдельного номера с подробным описанием
-- Страница «О нас»
-- Регистрация и вход по имени/паролю
+- Home page: hotel photo carousel, gallery, address
+- Room catalog: cards with photo, capacity, air conditioning/balcony availability, price, and status
+- Individual room page with detailed description
+- "About Us" page
+- Sign up and sign in by name/password
 
-**Авторизованный пользователь**
+**Authenticated user**
 
-- Бронирование свободного номера из каталога или со страницы номера
-- Раздел «Моя бронь» — список забронированных им номеров
+- Book an available room from the catalog or the room's detail page
+- "My Bookings" section — a list of rooms booked by the user
 
-**Администратор** (флаг `is_admin` у пользователя)
+**Admin** (`is_admin` flag on the user)
 
-- Админ-панель: круговой индикатор загрузки отеля (сколько номеров забронировано)
-- Сетка всех номеров с цветовой индикацией (занят/свободен) и возможностью снять бронь с выбранного номера
+- Admin panel: circular indicator of hotel occupancy (how many rooms are booked)
+- Grid of all rooms with color-coded status (booked/free) and the ability to release the booking on a selected room
 
-Маршруты `/admin-panel` и `/my-books` защищены — при отсутствии сессии редиректят на `/signin`, `/admin-panel` дополнительно проверяет `is_admin`.
+The `/admin-panel` and `/my-books` routes are protected — without a session they redirect to `/signin`, and `/admin-panel` additionally checks `is_admin`.
 
-## Технологии
+## Tech Stack
 
-| Область           | Технология                                                    |
-| ----------------- | ------------------------------------------------------------- |
-| UI-библиотека     | React 18                                                      |
-| Роутинг           | React Router 6                                                |
-| Компоненты/дизайн | MUI 5 (кастомная тема, шрифт Manrope)                         |
-| Данные/бэкенд     | Supabase (Postgres + PostgREST через `@supabase/supabase-js`) |
-| Запросы к серверу | TanStack Query 5 (кэш, инвалидция, мутации)                   |
-| Локальный стейт   | Zustand + `persist` (сессия в localStorage)                   |
-| Формы и валидация | Formik + Yup                                                  |
-| Карусель          | react-responsive-carousel                                     |
-| Сборка            | Create React App (react-scripts 5)                            |
+| Area               | Technology                                                    |
+| ------------------ | --------------------------------------------------------------- |
+| UI library          | React 18                                                      |
+| Routing             | React Router 6                                                |
+| Components/design   | MUI 5 (custom theme, Manrope font)                             |
+| Data/backend        | Supabase (Postgres + PostgREST via `@supabase/supabase-js`)   |
+| Server requests     | TanStack Query 5 (caching, invalidation, mutations)             |
+| Local state         | Zustand + `persist` (session in localStorage)                  |
+| Forms & validation  | Formik + Yup                                                   |
+| Carousel            | react-responsive-carousel                                      |
+| Build tool          | Create React App (react-scripts 5)                             |
 
-## Структура проекта
+## Project Structure
 
-Feature-sliced подход: от общего к частному, каждый слой знает только о нижележащих.
+Feature-sliced approach: from general to specific, each layer only knows about the layers below it.
 
-## Модель данных (Supabase)
+## Data Model (Supabase)
 
-- **users** — учётные записи (имя, телефон, пароль, флаг администратора)
-- **apartments** — номера отеля (фото, номер, цена, вместимость, удобства, статус брони, кто забронировал)
-- **home_images** — фотографии для галереи на главной странице
+- **users** — accounts (name, phone, password, admin flag)
+- **apartments** — hotel rooms (photo, number, price, capacity, amenities, booking status, who booked it)
+- **home_images** — photos for the gallery on the home page
 
-## Быстрый старт
+## Quick Start
 
 ```bash
 npm install
-cp .env.example .env   # и вписать свои ключи Supabase
+cp .env.example .env   # then fill in your Supabase keys
 npm start
 ```
 
-## Доступные npm-команды
+## Available npm Commands
 
-| Команда         | Что делает                      |
-| --------------- | ------------------------------- |
-| `npm start`     | Запуск в режиме разработки      |
-| `npm run build` | Прод-сборка в папку `build`     |
-| `npm test`      | Запуск тестов (CRA test runner) |
+| Command         | What it does                    |
+| ---------------- | -------------------------------- |
+| `npm start`      | Runs in development mode        |
+| `npm run build`  | Production build into `build`   |
+| `npm test`       | Runs tests (CRA test runner)    |
 
-## Известные ограничения
+## Known Limitations
 
-Это пет-проект, поэтому:
+This is a pet project, so:
 
-- Пароли пользователей хранятся в открытом виде в таблице `users` — для реального продакшна нужен хэш и полноценная аутентификация (например, Supabase Auth).
-- RLS-политики максимально открытые (публичные select/insert/update), т.к. нет серверной сессии, отличающей роли пользователей.
+- User passwords are stored in plain text in the `users` table — a real production setup would need hashing and proper authentication (e.g., Supabase Auth).
+- RLS policies are as permissive as possible (public select/insert/update), since there's no server-side session to distinguish user roles.
